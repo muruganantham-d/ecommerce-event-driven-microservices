@@ -1,0 +1,33 @@
+{
+  "name": "realtime-mern-ms",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-style monorepo baseline for a real-time MERN microservices platform.",
+  "license": "UNLICENSED",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "format": "prettier . --write",
+    "typecheck": "turbo typecheck",
+    "test": "turbo test",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:ps": "docker compose -f infra/docker-compose.yml ps",
+    "infra:logs:kafka": "docker compose -f infra/docker-compose.yml logs -f broker",
+    "infra:logs:pg": "docker compose -f infra/docker-compose.yml logs -f postgres",
+    "infra:logs:mongo": "docker compose -f infra/docker-compose.yml logs -f mongo",
+    "reset": "docker compose -f infra/docker-compose.yml down -v"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^8.0.0",
+    "eslint-config-prettier": "^9.0.0",
+    "prettier": "^3.0.0",
+    "turbo": "^2.0.0",
+    "typescript": "^5.0.0"
+  }
+}
