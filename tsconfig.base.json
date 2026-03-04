@@ -13,6 +13,8 @@
       "@config/*": ["libs/config/src/*"],
       "@logger/*": ["libs/logger/src/*"]
     },
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
