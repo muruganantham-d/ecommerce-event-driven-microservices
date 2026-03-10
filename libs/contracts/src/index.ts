@@ -34,21 +34,30 @@ export type PaymentFailedEvent = DomainEvent<
   }
 >;
 
+export type CatalogProductSnapshot = {
+  productId: string;
+  name: string;
+  description?: string;
+  price: number;
+  currency: string;
+  brand?: string;
+  tags: string[];
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
 export type CatalogProductCreatedEvent = DomainEvent<
   'catalog.product.created.v1',
   {
-    productId: string;
-    sku: string;
-    name: string;
-    price: number;
+    product: CatalogProductSnapshot;
   }
 >;
 
 export type CatalogProductUpdatedEvent = DomainEvent<
   'catalog.product.updated.v1',
   {
-    productId: string;
-    changes: Record<string, unknown>;
+    product: CatalogProductSnapshot;
   }
 >;
 
@@ -56,6 +65,5 @@ export type CatalogProductDeletedEvent = DomainEvent<
   'catalog.product.deleted.v1',
   {
     productId: string;
-    deletedBy: string;
   }
 >;
