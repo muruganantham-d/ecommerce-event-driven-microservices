@@ -1,44 +1,52 @@
-export type LogContext = Record<string, unknown>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type LogMeta = Record<string, any>;
 
 type LogLevel = 'info' | 'warn' | 'error';
 
+type LoggerMethod = (msg: string, requestId?: string, meta?: LogMeta) => void;
+
+type ServiceLogger = {
+  info: LoggerMethod;
+  warn: LoggerMethod;
+  error: LoggerMethod;
+};
+
 const writeLog = (
   level: LogLevel,
-  message: string,
+  service: string,
+  msg: string,
   requestId?: string,
-  context?: LogContext,
+  meta?: LogMeta,
 ): void => {
-  const entry = {
+  const payload = {
     level,
-    message,
-    timestamp: new Date().toISOString(),
+    time: new Date().toISOString(),
+    service,
+    msg,
     ...(requestId ? { requestId } : {}),
-    ...(context ? { context } : {}),
+    ...(meta ?? {}),
   };
 
-  const serialized = JSON.stringify(entry);
+  const serialized = JSON.stringify(payload);
 
   if (level === 'error') {
     console.error(serialized);
     return;
   }
 
-  if (level === 'warn') {
-    console.warn(serialized);
-    return;
-  }
-
-  console.info(serialized);
+  console.log(serialized);
 };
 
-export const logger = {
-  info(message: string, requestId?: string, context?: LogContext): void {
-    writeLog('info', message, requestId, context);
-  },
-  warn(message: string, requestId?: string, context?: LogContext): void {
-    writeLog('warn', message, requestId, context);
-  },
-  error(message: string, requestId?: string, context?: LogContext): void {
-    writeLog('error', message, requestId, context);
-  },
+export const createLogger = (serviceName: string): ServiceLogger => {
+  return {
+    info(msg: string, requestId?: string, meta?: LogMeta): void {
+      writeLog('info', serviceName, msg, requestId, meta);
+    },
+    warn(msg: string, requestId?: string, meta?: LogMeta): void {
+      writeLog('warn', serviceName, msg, requestId, meta);
+    },
+    error(msg: string, requestId?: string, meta?: LogMeta): void {
+      writeLog('error', serviceName, msg, requestId, meta);
+    },
+  };
 };

@@ -1,19 +1,37 @@
-export const getEnv = (name: string): string => {
+const readEnvValue = (name: string): string | undefined => {
   const value = process.env[name];
 
   if (typeof value !== 'string') {
-    throw new Error(`Missing required environment variable: ${name}`);
+    return undefined;
   }
 
-  if (value.trim() === '') {
+  const trimmed = value.trim();
+  return trimmed === '' ? undefined : trimmed;
+};
+
+export const getEnv = (name: string): string => {
+  const value = readEnvValue(name);
+
+  if (value === undefined) {
     throw new Error(`Missing required environment variable: ${name}`);
   }
 
   return value;
 };
 
-export const getEnvInt = (name: string): number => {
-  const value = getEnv(name);
+export const getEnvOptional = (name: string, fallback?: string): string | undefined => {
+  const value = readEnvValue(name);
+  return value ?? fallback;
+};
+
+export const getEnvInt = (name: string, fallback?: number): number => {
+  const fallbackValue = fallback !== undefined ? String(fallback) : undefined;
+  const value = getEnvOptional(name, fallbackValue);
+
+  if (value === undefined) {
+    throw new Error(`Missing required environment variable: ${name}`);
+  }
+
   const parsed = Number.parseInt(value, 10);
 
   if (Number.isNaN(parsed)) {
